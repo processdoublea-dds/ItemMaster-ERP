@@ -166,6 +166,16 @@ app.post('/api/upload-size-data', upload.single('file'), (req, res) => {
     }
 });
 
+// Upload Sub-group pattern database (SubGroup_Database.csv)
+app.post('/api/upload-subgroup-data', upload.single('file'), (req, res) => {
+    try {
+        if (!req.file) return res.status(400).json({ success: false, message: 'No file uploaded' });
+        res.json({ success: true, message: 'SubGroup_Database.csv uploaded successfully', file: req.file.filename });
+    } catch (error) {
+        res.status(500).json({ success: false, message: error.message });
+    }
+});
+
 app.listen(port, () => {
     console.log(`Server running at http://localhost:${port}`);
     console.log(`Serving static files and accepting uploads...`);

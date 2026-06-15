@@ -1,0 +1,334 @@
+﻿Internal ID,Item Sub-Group,Plant,Item Group,Digit,Item Type,Inactive,Inactive
+666,Cutsize (Small Pack) (DE),Cutsize (Small Pack),Finished Goods - Paper,CK,Assembly,No,No
+665,Colour Paper - (Parent),Colour Paper,Finished Goods - Paper,CL,Assembly,No,No
+664,Inbound-Landed Cost,Service,Service,IL,Assembly,No,No
+663,Cutsize (DE),Service,Finished Goods - Paper,CZ,Inventory,No,No
+662,Roll FG (Pack คู่),Winder,Finished Goods - Paper,R2,Assembly,No,No
+655,Cutsize (Small Pack) (LTA),Service,Finished Goods - Paper,CK,Inventory,No,No
+654,Cutsize (Guillotine) (Small Pack),Service,Finished Goods - Paper,GK,Assembly,No,No
+653,DASP (Insertion),Service,Semi Product,AS,Assembly,No,No
+652,Wrapper CZ9,Service,Finished Goods - Non Paper,W9,Assembly,No,No
+650,Mill to port,Service,Service,MP,Assembly,No,No
+649,OH Dept Variable - Transportation,Service,Service,V4,Assembly,No,No
+648,Export Collection Expenses,Service,Service,EC,Assembly,No,No
+647,Tap water,Service,Service,TW,Assembly,No,No
+646,Electricity,Service,Service,EL,Assembly,No,No
+645,Welfare,Service,Service,WF,Assembly,No,No
+644,Other Transportation,Service,Service,OT,Assembly,No,No
+643,Domestic Land Transport,Service,Service,DL,Assembly,No,No
+642,Local charge,Service,Service,LO,Assembly,No,No
+641,Inland,Service,Service,IN,Assembly,No,No
+640,Sea Freight,Service,Service,SF,Assembly,No,No
+639,Warehouse Rental - Selling,Service,Service,WH,Assembly,No,No
+638,Direct OH Machine Variable - Utility,Service,Service,MV,Assembly,No,No
+637,Goods in transit,Service,Service,GT,Assembly,No,No
+636,Contra PPE,Service,Fixed Asset,PE,Assembly,No,No
+631,Roll CM - (Parent),Winder,Finished Goods - Paper,RG,Assembly,No,No
+630,Wrapper Sheet,Service,Semi Product,WT,Assembly,No,No
+629,Box MN,Service,Finished Goods - Non Paper,BN,Assembly,No,No
+628,Intangible Assets Cost,Service,Fixed Asset,IA,Assembly,No,No
+626,Tools,Service,Fixed Asset,TL,Assembly,No,No
+625,Machinery and Equipment,Service,Fixed Asset,ME,Assembly,No,No
+624,Buildings and Improve of Land and Buildings,Service,Fixed Asset,BL,Assembly,No,No
+621,Land,Service,Fixed Asset,LD,Assembly,No,No
+620,Furniture Fixtures and Office Equipment,Service,Fixed Asset,FF,Assembly,No,No
+616,GR/IR Product,Service,Service,GP,Assembly,No,No
+615,GR/IR Landed Cost,Service,Service,GL,Assembly,No,No
+614,Cost of Service - Maintenance,Service,Service,MT,Assembly,No,No
+613,Office Repairs,Service,Service,E2,Assembly,No,No
+612,Rental Expenses,Service,Service,E1,Assembly,No,No
+611,Sub-Contract,Service,Service,SC,Assembly,No,No
+610,Labor - Contractor,Service,Service,LC,Assembly,No,No
+609,Direct OH Machine Variable - Maintenance,Service,Service,M1,Assembly,No,No
+608,OH Dept Variable - Heavy Equipment,Service,Service,V3,Assembly,No,No
+607,OH Dept Variable - Issue Inventories,Service,Service,V2,Assembly,No,No
+606,OH Dept Variable - Waste Management,Service,Service,V1,Assembly,No,No
+605,OH Dept Facility - Tools&Equipment,Service,Service,F4,Assembly,No,No
+604,OH Dept Facility - Testing&Analysis,Service,Service,F3,Assembly,No,No
+603,OH Dept Facility - Welfare and Others,Service,Service,F2,Assembly,No,No
+602,OH Dept Facility - Renovate,Service,Service,F1,Assembly,No,No
+601,OH Dept Fixed - Rental,Service,Service,OR,Assembly,No,No
+600,Cutsize (Guillotine) (LTA),Service,Finished Goods - Paper,GC,Inventory,No,No
+599,Cutsize (Guillotine) (AUS),Service,Finished Goods - Paper,GC,Inventory,No,No
+598,Cutsize (AUS),Service,Finished Goods - Paper,CZ,Inventory,No,No
+597,Cutsize (HMP),Service,Finished Goods - Paper,CZ,Inventory,No,No
+596,Cutsize (LTA),Service,Finished Goods - Paper,CZ,Inventory,No,No
+595,Dummy,Service,Semi Product,XX,Assembly,No,No
+593,Cutsize (Small Pack) - (Parent),Service,Finished Goods - Paper,CK,Assembly,No,No
+592,Roll FG - (Parent),Winder,Finished Goods - Paper,RG,Assembly,No,No
+591,Folio - (Parent),Service,Finished Goods - Paper,FO,Assembly,No,No
+590,Cutsize (Guillotine) - (Parent),Service,Finished Goods - Paper,GC,Assembly,No,No
+589,Cutsize - (Parent),Service,Finished Goods - Paper,CZ,Assembly,No,No
+588,Rewards,Service,Marketing,RE,Assembly,No,No
+579,Surcharge,Service,Service,SC,Assembly,No,No
+575,Print Service (Toner&Sparepart),Service,Finished Goods - Non Paper,PV,,No,No
+574,Print Service (Copy Machine),Service,Finished Goods - Non Paper,PV,,No,No
+573,Revenue,Service,Service,RV,Assembly,No,No
+572,Sheet Board,Service,Finished Goods - Non Paper,SB,Assembly,No,No
+570,Cover MN,Service,Finished Goods - Non Paper,CN,Assembly,No,No
+569,Cover Auto,Service,Finished Goods - Non Paper,CT,Assembly,No,No
+568,Cover,Service,Finished Goods - Non Paper,CO,Assembly,No,No
+567,Box Other,Service,Finished Goods - Non Paper,BO,Assembly,No,No
+566,Box Auto,Service,Finished Goods - Non Paper,BT,Assembly,No,No
+563,Outsource,Service,Service,OS,Assembly,No,No
+494,Wood Chip,Wood,Semi Product,WC,Assembly,No,No
+481,DASP (Semi Book),DASP,Semi Product,AS,Assembly,No,No
+475,By Product_,,Raw Material,BY,Assembly,No,No
+332,DASP (Semi-Colour),DASP,Semi Product,CL,Assembly,No,No
+331,DASP (Line Printed),DASP,Semi Product,AS,Assembly,No,No
+330,DASP (Inner Sheet),DASP,Semi Product,AS,Assembly,No,No
+329,DASP (Cover),DASP,Semi Product,AS,Assembly,No,No
+328,DASP (Back Card),DASP,Semi Product,AS,Assembly,No,No
+327,Roll Finishing,Winder,Semi Product,RF,Assembly,No,No
+324,Slurry (เยื่อน้ำ),Pulp,Semi Product,SP,Assembly,No,No
+318,Jumbo Reel,Jumbo,Semi Product,JR,Assembly,No,No
+317,PrintSheet,PrintSheet,Semi Product,PT,Assembly,No,No
+315,Folio (Semi),Folio,Semi Product,FO,Assembly,No,No
+314,Cutsize (Guillotine) (Semi),Cutsize (Guillotine),Semi Product,GC,Assembly,No,No
+310,RCP Slurry (เยื่อน้ำรีไซเคิ้ล),,Semi Product,SR,Assembly,No,No
+307,Colour Paper (Semi),Colour Paper,Semi Product,CL,Assembly,No,No
+304,Wood Log,Wood,Raw Material,WL,Assembly,No,No
+287,Colour Paper (Import),Colour Paper,Raw Material,CD,Assembly,No,No
+281,Roll Finishing (Pakage-SJ),Winder,Packaging,RF,Inventory,No,No
+280,Roll Finishing (Pakage-RW),Winder,Packaging,RF,Inventory,No,No
+279,Roll Finishing (Pakage-OH),Winder,Packaging,RF,Inventory,No,No
+278,Roll Finishing (Pakage-IH),Winder,Packaging,RF,Inventory,No,No
+259,Honey Comb (Roll) (PK),Honey Comb,Packaging,HC,Inventory,No,No
+258,Folio (Pakage-WK),Folio,Packaging,FO,Inventory,No,No
+169,Colour Paper (FG-RC),Colour,Finished Goods - Paper,CL,Assembly,No,No
+168,Roll FG,Winder,Finished Goods - Paper,RG,Assembly,No,No
+167,Roll CM,Winder,Finished Goods - Paper,RG,Assembly,No,No
+166,Ream CM,Folio,Finished Goods - Paper,RC,Assembly,No,No
+165,Cutsize (France),Cutsize,Finished Goods - Paper,CZ,Inventory,No,No
+164,Cutsize (Guillotine),Cutsize (Guillotine),Finished Goods - Paper,GC,Assembly,No,No
+162,Cutsize,Cutsize,Finished Goods - Paper,CZ,Assembly,No,No
+160,Folio (Guillotine),Folio,Finished Goods - Paper,GF,Assembly,No,No
+157,PREMIUM,PREMIUM,Finished Goods - Non Paper,PR,Assembly,No,No
+156,DA CARE,DA CARE,Finished Goods - Non Paper,CA,Assembly,No,No
+155,DACT,DACT,Finished Goods - Non Paper,CT,Assembly,No,No
+154,DAOS,DAOS,Finished Goods - Non Paper,DS,Assembly,No,No
+153,Wet Pulp (เยื่อเปียก),Wet,Finished Goods - Non Paper,WP,Assembly,No,No
+152,RCP Wet Bale (เยื่อเปียกรีไซเคิ้ล),RCP Wet,Finished Goods - Non Paper,WR,Assembly,No,No
+151,Mask,Mask,Finished Goods - Non Paper,MS,Assembly,No,No
+150,DASP (Creative),DASP,Finished Goods - Non Paper,AS,Assembly,No,No
+149,DASP (Card&Colour Paper),DASP,Finished Goods - Non Paper,CL,Assembly,No,No
+66,Honey Comb (Roll),Winder,Finished Goods - Non Paper,HC,Assembly,No,No
+64,DASP,DASP,Finished Goods - Non Paper,AS,Assembly,No,No
+63,RCP Dry (เยื่อแห้งรีไซเคิ้ล),Plup,Finished Goods - Non Paper,DR,Assembly,No,No
+60,Pallet DIY,Pallet DIY,Finished Goods - Non Paper,PY,Assembly,No,No
+47,By Product,,Finished Goods - Non Paper,BY,Assembly,No,No
+37,Wrapper,Wrapper,Finished Goods - Non Paper,WW,Assembly,No,No
+24,AA Core (FG),AA Core,Finished Goods - Non Paper,CO,Assembly,No,No
+19,Cutsize (Small Pack),Cutsize (Small Pack),Finished Goods - Paper,CK,Assembly,No,No
+5,Folio,Folio,Finished Goods - Paper,FO,Assembly,No,No
+2,Colour Paper,Colour,Finished Goods - Paper,CL,Assembly,No,No
+681,Folio (Packaging),Folio,Semi Product,FO,Inventory,No,No
+680,Book Plant (Package-S2),Book Plant,Packaging,BP,Inventory,No,No
+679,Cutsize (Packaging),Cutsize,Semi Product,GC,Inventory,No,No
+678,INK,,"Consume,Raw Material",NK,Inventory,No,No
+677,Converting (Package-S2),Converting,Packaging,CV,Inventory,No,No
+676,WIP Corrugate (RM-KA),,Raw Material,BC,Inventory,No,No
+675,Cutsize (Package-EP),Cutsize,Packaging,CZ,Inventory,No,No
+674,Cutsize Guillotine (Package-Wrapper),Cutsize (Guillotine),Packaging,GC,Inventory,No,No
+673,DASP (WIP),,Semi Product,AS,Inventory,No,No
+672,"WIP Corrugate (RM-KT,KK)",,Raw Material,BC,Inventory,No,No
+671,WIP Corrugate (RM-CA),,Raw Material,BC,Inventory,No,No
+670,Roll WIP (to REWN),Winder,Semi Product,RW,Assembly,No,No
+669,Roll WIP (EX) (WIP),Winder,Semi Product,WX,Assembly,No,No
+668,Roll FG (Pack คู่) (WIP),Winder,Semi Product,R2,Assembly,No,No
+667,Roll FG (WIP),Winder,Semi Product,RG,Assembly,No,No
+661,Cutsize (Consume-NZ),Cutsize,Consume,CZ,Inventory,No,No
+660,Roll Finishing (Consume-NZ),Winder,Consume,RF,Inventory,No,No
+659,Book Plant (Consume-OT),Book Plant,Consume,BP,Inventory,No,No
+658,Cutsize (Package-BC),Cutsize,Packaging,BC,Inventory,No,No
+657,Book Plant (Package-TAG),Book Plant,Packaging,TG,Inventory,No,No
+571,Box and Cover (RM-KW),Box and Cover,Raw Material,BC,Inventory,No,No
+565,Roll Finishing (Package-Pallet),Winder,Packaging,RF,Inventory,No,No
+561,Roll WIP (EX),Winder,Semi Product,WE,Assembly,No,No
+560,Pallet DIY (Package-FB),Pallet,Packaging,PY,Inventory,No,No
+326,Roll CM (WIP),Winder,Semi Product,WI,Assembly,No,No
+325,WIP Slit,,Semi Product,WS,Inventory,No,No
+323,WIP Corrugate,,Semi Product,WG,Inventory,No,No
+322,WIP Printing,,Semi Product,PP,Inventory,No,No
+319,AA Core (WIP),AA Core,Semi Product,CW,Assembly,No,No
+313,WIP Laminate,,Semi Product,LW,Inventory,No,No
+311,Roll WIP,Winder,Semi Product,WI,Assembly,No,No
+309,Roll WIP (REWN),Winder,Semi Product,RW,Assembly,No,No
+306,เชื้อเพลิง (RM),,Raw Material,FU,Inventory,No,No
+305,Wrapper (RM-Flim),Wrapper,Raw Material,WW,Inventory,No,No
+303,Book Plant (RM-AC),Book,Raw Material,BP,Inventory,No,No
+301,Book Plant (RM-AG),Book,Raw Material,BP,Inventory,No,No
+300,Waste (RM),,Raw Material,WA,Inventory,No,No
+299,Box and Cover (RM-WS),Box and Cover,Raw Material,BC,Inventory,No,No
+298,Book Plant (RM-DU),Book,Raw Material,BP,Inventory,No,No
+297,Book Plant (RM-AM),Book,Raw Material,BP,Inventory,No,No
+296,Box and Cover (RM-DU),Box and Cover,Raw Material,BC,Inventory,No,No
+295,Jumbo Reel (RM),Jumbo,Raw Material,JR,Inventory,No,No
+293,Mask (RM-Filter),Mask,Raw Material,MS,Inventory,No,No
+292,Mask (RM-Inner),Mask,Raw Material,MS,Inventory,No,No
+291,Mask (RM-Outer),Mask,Raw Material,MS,Inventory,No,No
+290,Mask (RM-SS),,Raw Material,MS,Inventory,No,No
+289,RCP Slurry (เยื่อน้ำรีไซเคิล) (RM),,Raw Material,SR,Inventory,No,No
+285,Chemical (RM),,Raw Material,CH,Inventory,No,No
+284,Wrapper (Packaging-TG),Wrapper,Packaging,WW,Inventory,No,No
+283,Wrapper (Package-Pallet),Wrapper,Packaging,WW,Inventory,No,No
+282,Roll WIP (Package-SC),Winder,Packaging,RF,Inventory,No,No
+277,Roll Finishing (Package-WK),Winder,Packaging,RF,Inventory,No,No
+276,Roll Finishing (Package-TG),Winder,Packaging,RF,Inventory,No,No
+275,Pulp (Package-SJ),Pulp,Packaging,PU,Inventory,No,No
+274,Pulp (Package-OT),Pulp,Packaging,PU,Inventory,No,No
+273,Pallet DIY (Package-WN),Pallet,Packaging,PY,Inventory,No,No
+272,Pallet DIY (Package-WD),Pallet,Packaging,PY,Inventory,No,No
+271,Pallet DIY (Package-UW),Pallet,Packaging,PY,Inventory,No,No
+270,Pallet DIY (Package-TO),Pallet,Packaging,PY,Inventory,No,No
+269,Pallet DIY (Package-TB),Pallet,Packaging,PY,Inventory,No,No
+268,Mask (Package-TG),Mask,Packaging,MS,Inventory,No,No
+267,Mask (Package-S4),Mask,Packaging,MS,Inventory,No,No
+266,Mask (Package-Film),Mask (Package,Packaging,MS,Inventory,No,No
+265,Mask (Package-EM),Mask,Packaging,MS,Inventory,No,No
+264,Mask (Package-BS),Mask,Packaging,MS,Inventory,No,No
+263,Mask (Package-BM),Mask,Packaging,MS,Inventory,No,No
+262,Mask (Package-BL),Mask,Packaging,MS,Inventory,No,No
+261,Jumbo Reel (Package-TG),Jumbo Reel,Packaging,JR,Inventory,No,No
+260,Jumbo Reel (Package-Pallet),Jumbo Reel (Package,Packaging,JR,Inventory,No,No
+257,Folio (Package-TS),Folio,Packaging,FO,Inventory,No,No
+256,Folio (Package-TG),Folio,Packaging,CV,Inventory,No,No
+255,Folio (Package-TB),Folio,Packaging,FO,Inventory,No,No
+254,Folio (Package-S7),Folio,Packaging,FO,Inventory,No,No
+253,Folio (Package-S3),Folio,Packaging,FO,Inventory,No,No
+252,Folio (Package-S2),Folio,Packaging,FO,Inventory,No,No
+251,Folio (Package-RC),Folio,Packaging,FO,Inventory,No,No
+250,Folio (Package-Pallet),Folio,Packaging,FO,Inventory,No,No
+249,Folio (Package-IR),Folio,Packaging,FO,Inventory,No,No
+248,Folio (Package-HB),Folio,Packaging,FO,Inventory,No,No
+247,Folio (Package-EP),Folio,Packaging,FO,Inventory,No,No
+246,Cutsize (Small Pack) (Package-S4),Cutsize (Small Pack),Packaging,CK,Inventory,No,No
+245,Cutsize (Small Pack) (Package-EP),Cutsize (Small Pack),Packaging,CK,Inventory,No,No
+244,Cutsize (Small Pack) (Package-BN),Cutsize (Small Pack),Packaging,CK,Inventory,No,No
+243,Cutsize (Package-Wrapper),Cutsize,Packaging,CZ,Inventory,No,No
+242,Cutsize (Package-TG),Cutsize,Packaging,CZ,Inventory,No,No
+241,Cutsize (Package-TF),Cutsize,Packaging,CZ,Inventory,No,No
+240,Cutsize (Package-TB),Cutsize,Packaging,CZ,Inventory,No,No
+239,Cutsize (Package-SI),Cutsize,Packaging,CZ,Inventory,No,No
+238,Cutsize (Package-SF),Cutsize,Packaging,CZ,Inventory,No,No
+237,Cutsize (Package-SC),Cutsize,Packaging,CZ,Inventory,No,No
+236,Cutsize (Package-S3),Cutsize,Packaging,CZ,Inventory,No,No
+235,Cutsize (Package-S2),Cutsize,Packaging,CZ,Inventory,No,No
+234,Cutsize (Package-S1),Cutsize,Packaging,CZ,Inventory,No,No
+233,Cutsize (Package-RI),Cutsize,Packaging,CZ,Inventory,No,No
+232,Cutsize (Package-QR),Cutsize,Packaging,CZ,Inventory,No,No
+231,Cutsize (Package-Pallet),Cutsize,Packaging,CZ,Inventory,No,No
+230,Cutsize (Package-OT),Cutsize,Packaging,CZ,Inventory,No,No
+229,Cutsize (Package-KB),Cutsize,Packaging,CZ,Inventory,No,No
+228,Cutsize (Package-GP),Cutsize,Packaging,CZ,Inventory,No,No
+227,Cutsize (Package-CZ2),Cutsize,Packaging,CZ,Inventory,No,No
+226,Cutsize (Package-CO),Cutsize,Packaging,CZ,Inventory,No,No
+225,Cutsize (Package-CA),Cutsize,Packaging,CZ,Inventory,No,No
+224,Cutsize (Package-BV),Cutsize,Packaging,CZ,Inventory,No,No
+223,Cutsize (Package-BN),Cutsize,Packaging,CZ,Inventory,No,No
+222,Cutsize (Package-BA),Cutsize,Packaging,CZ,Inventory,No,No
+221,Cutsize (Package-AN),Cutsize,Packaging,CZ,Inventory,No,No
+220,Cutsize (Guillotine) (Package-TS),Cutsize (Guillotine),Packaging,GC,Inventory,No,No
+219,Cutsize (Guillotine) (Package-TB),Cutsize (Guillotine),Packaging,GC,Inventory,No,No
+218,Cutsize (Guillotine) (Package-S3),Cutsize (Guillotine),Packaging,GC,Inventory,No,No
+217,Cutsize (Guillotine) (Package-S2),Cutsize (Guillotine),Packaging,GC,Inventory,No,No
+216,Cutsize (Guillotine) (Package-QR),Cutsize (Guillotine),Packaging,GC,Inventory,No,No
+215,Cutsize (Guillotine) (Package-Pallet),Cutsize (Guillotine),Packaging,GC,Inventory,No,No
+214,Cutsize (Guillotine) (Package-EP),Cutsize (Guillotine),Packaging,GC,Inventory,No,No
+213,Cutsize (Guillotine) (Package-CO),Cutsize (Guillotine),Packaging,GC,Inventory,No,No
+212,Cutsize (Guillotine) (Package-BN),Cutsize (Guillotine),Packaging,GC,Inventory,No,No
+211,Converting (Package-TF),Converting,Packaging,CV,Inventory,No,No
+210,Converting (Package-TB),Converting,Packaging,CV,Inventory,No,No
+209,Converting (Package-SI),Converting,Packaging,CV,Inventory,No,No
+208,Converting (Package-SF),Converting,Packaging,CV,Inventory,No,No
+207,Converting (Package-SD),Converting,Packaging,CV,Inventory,No,No
+206,Converting (Package-S3),Converting,Packaging,CV,Inventory,No,No
+205,Converting (Package-Pallet),Converting (Package,Packaging,CV,Inventory,No,No
+204,Converting (Package-CO),Converting,Packaging,CV,Inventory,No,No
+203,Converting (Package-BN),Converting,Packaging,CV,Inventory,No,No
+202,Converting (Package-AN),Converting,Packaging,CV,Inventory,No,No
+201,Colour Paper (Package-S3),Colour Paper,Packaging,CL,Inventory,No,No
+200,Colour Paper (Package-EP),Colour Paper,Packaging,CL,Inventory,No,No
+199,Box and Cover (Package-TG),Box and Cover,Packaging,BC,Inventory,No,No
+198,Box and Cover (Package-TB),Box and Cover,Packaging,BC,Inventory,No,No
+197,Box and Cover (Package-SC),Box and Cover,Packaging,BC,Inventory,No,No
+196,Box and Cover (Package-Pallet),Box and Cover,Packaging,BC,Inventory,No,No
+195,Book Plant (Package-RC),Book Plant,Packaging,BP,Inventory,No,No
+194,Book Plant (Package-HB),Book Plant,Packaging,BP,Inventory,No,No
+193,Book Plant (Package-GC),Book Plant,Packaging,BP,Inventory,No,No
+192,Book Plant (Package-EP),Book Plant,Packaging,BP,Inventory,No,No
+191,Book Plant (Package-EL),Book Plant,Packaging,BP,Inventory,No,No
+190,Book Plant (Package-TL),Book Plant,Packaging,BP,Inventory,No,No
+189,Book Plant (Package-TG),Book Plant,Packaging,BP,Inventory,No,No
+188,Book Plant (Package-SF),Book Plant,Packaging,BP,Inventory,No,No
+187,Book Plant (Package-SC),Book Plant,Packaging,BP,Inventory,No,No
+186,Book Plant (Package-S4),Book Plant,Packaging,BP,Inventory,No,No
+185,Book Plant (Package-LB),Book Plant,Packaging,BP,Inventory,No,No
+184,Book Plant (Package-IR),Book Plant,Packaging,BP,Inventory,No,No
+183,Book Plant (Package-BN),Book Plant,Packaging,BP,Inventory,No,No
+182,Book Plant (Package-BG),Book Plant,Packaging,BP,Inventory,No,No
+181,AA Core (WIP) (Package-TA),AA Core,Packaging,CW,Inventory,No,No
+180,AA Core (WIP) (Package-SD),AA Core,Packaging,CW,Inventory,No,No
+179,AA Core (WIP) (Package-M5),AA Core,Packaging,CW,Inventory,No,No
+178,AA Core (WIP) (Package-M4),AA Core,Packaging,CW,Inventory,No,No
+177,AA Core (WIP) (Package-M2),AA Core,Packaging,CW,Inventory,No,No
+176,AA Core (WIP) (Package-KA),AA Core,Packaging,CW,Inventory,No,No
+175,AA Core (WIP) (Package-CK),AA Core,Packaging,CW,Inventory,No,No
+174,AA Core (WIP) (Package-CB),AA Core,Packaging,CW,Inventory,No,No
+173,AA Core (WIP) (Package-BW),AA Core,Packaging,CW,Inventory,No,No
+172,AA Core (FG) (Package-SC),AA Core,Packaging,CO,Inventory,No,No
+171,Converting (Package-IR),Converting,Packaging,CV,Inventory,No,No
+170,Converting (Package-S5),Converting,Packaging,CV,Inventory,No,No
+147,Cutsize (Consume-PI),Cutsize,Consume,CZ,Inventory,No,No
+145,Roll Finishing (Consume-OT),Winder,Consume,RF,Inventory,No,No
+143,Cutsize (Consume-CH),Cutsize,Consume,CZ,Inventory,No,No
+142,Book Plant (Consume-MO),Book Plant,Consume,BP,Inventory,No,No
+141,Converting (Consume-NL),Converting,Consume,CV,Inventory,No,No
+140,Wrapper (Consume-OT),Wrapper,Consume,WW,Inventory,No,No
+139,Wet Pulp (เยื่อเปียก) (Consume-DB),Wet Pulp,Consume,PU,Inventory,No,No
+138,Box and Cover (Consume-DC),Box and Cover,Consume,BC,Inventory,No,No
+137,Chemical (Consume),Chemical,Consume,CH,Inventory,No,No
+136,Wrapper (Consume-MO),Wrapper,Consume,WW,Inventory,No,No
+135,เชื้อเพลิง (Consume),,Consume,FU,Inventory,No,No
+77,Box and Cover (Consume-OT),Box and Cover,Consume,BC,Inventory,No,No
+76,Box and Cover (Consume-MO),Box and Cover,Consume,BC,Inventory,No,No
+71,Box and Cover (Consume-ST),Box and Cover,Consume,BC,Inventory,No,No
+65,Pulp (Consume-BW),Pulp,Consume,PU,Inventory,No,No
+49,Honey Comb (Roll) (Consume-S1),Honey Comb,Consume,HC,Inventory,No,No
+46,Jumbo Reel (Consume-RS),Jumbo Reel,Consume,JR,Inventory,No,No
+44,Jumbo Reel (Consume-ROD),Jumbo Reel,Consume,JR,Inventory,No,No
+43,Pulp (Consume-NZ),Pulp,Consume,PU,Inventory,No,No
+42,Dry Pulp (เยื่อแห้ง) (Consume-M/C),Dry Pulp,Consume,PU,Inventory,No,No
+41,Honey Comb (Roll) (Consume-OT),Honey Comb,Consume,HC,Inventory,No,No
+40,Jumbo Reel (Consume-OT),Jumbo Reel,Consume,JR,Inventory,No,No
+39,Pulp (Consume-DT),Pulp,Consume,PU,Inventory,No,No
+38,Jumbo Reel (Consume-NZ),Jumbo Reel,Consume,JR,Inventory,No,No
+36,Pulp (Consume-DB),Pulp,Consume,PU,Inventory,No,No
+35,RCP Wet Bale (เยื่อเปียกรีไซเคิ้ล) (Consume-DB),RCP Wet Bale,Consume,PU,Inventory,No,No
+33,Roll Finishing (Consume-CG),Winder,Consume,RF,Inventory,No,No
+32,Pulp (Consume-OT),Pulp,Consume,PU,Inventory,No,No
+30,Pulp (Consume-SL),Pulp,Consume,PU,Inventory,No,No
+26,Wet Pulp (เยื่อเปียก) (Consume-NZ),Wet Pulp,Consume,PU,Inventory,No,No
+25,Wet Pulp (เยื่อเปียก) (Consume-M/C),Wet Pulp,Consume,PU,Inventory,No,No
+23,Jumbo Reel (Consume-RE),Jumbo Reel,Consume,JR,Inventory,No,No
+18,Jumbo Reel (Consume-DB),Jumbo Reel,Consume,JR,Inventory,No,No
+11,Mask (Consume-MO),Mask,Consume,MS,Inventory,No,No
+4,Jumbo Reel (Consume-MC),Jumbo Reel,Consume,JR,Inventory,No,No
+3,Pulp (Consume-VB),Pulp,Consume,PU,Inventory,No,No
+1,Pulp (Consume-SD),Pulp,Consume,PU,Inventory,No,No
+651,Roll WIP (EX) - (Parent),Winder,"Finished Goods - Paper,Semi Product",WE,Assembly,No,No
+627,"Vessels, Trucks and Other Vehicles","Vessels, Trucks and Other",Fixed Asset,VH,,No,No
+594,Sheet Board (RM-KT),Sheet,"Finished Goods - Non Paper,Raw Material",BC,,No,No
+587,Ch.BME (E),,"Marketing,Service",B1,,No,No
+585,Mass BME (E),,"Marketing,Service",BM,,No,No
+584,Admin & Expense,Admin,"Marketing,Service",AD,,No,No
+583,Mass BME (D),,"Marketing,Service",BM,,No,No
+582,Ch.BME (D),,"Marketing,Service",B1,,No,No
+581,CME,,"Marketing,Service",C0,,No,No
+580,Ch.CME,,"Marketing,Service",C1,,No,No
+578,Credit Note,"Sales - Discounts, DN, CN","Sales - Discounts, DN, CN",CN,,No,No
+577,Debit Note,"Sales - Discounts, DN, CN","Sales - Discounts, DN, CN",DN,,No,No
+576,Discount,"Sales - Discounts, DN, CN","Sales - Discounts, DN, CN",DC,,No,No
+312,Process Chemical,Process,"Finished Goods - Non Paper,Semi Product",PC,,No,No
+288,Wood Chip (RM),Wood,"Consume,Raw Material",WC,,No,No
+12,Dry Pulp (เยื่อแห้ง),Dry,"Consume,Finished Goods - Non Paper",DP,,No,No

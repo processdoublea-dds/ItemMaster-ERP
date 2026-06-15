@@ -41,17 +41,42 @@
                     </svg>
                     <span>Dashboard</span>
                 </a>
-                <a href="index.html?tab=create" class="nav-item" id="navItemRequests">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
-                    </svg>
-                    <span>Item Requests</span>
-                </a>
+                <div class="nav-item-group" id="navItemRequestsGroup">
+                    <a href="index.html?tab=create" class="nav-item" id="navItemRequests">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
+                        </svg>
+                        <span>Item Requests</span>
+                        <svg class="submenu-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-left: auto; transition: transform 0.2s;">
+                            <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                    <div class="sidebar-submenu" id="submenuItemRequests">
+                        <a href="index.html?tab=create&sub=cutsize" class="submenu-item" data-sub="cutsize">1. Cutsize</a>
+                        <a href="index.html?tab=create&sub=folio" class="submenu-item" data-sub="folio">2. Folio</a>
+                        <a href="index.html?tab=create&sub=box_cover" class="submenu-item" data-sub="box_cover">3. Box & Cover</a>
+                        <a href="index.html?tab=create&sub=wrapper" class="submenu-item" data-sub="wrapper">4. Wrapper</a>
+                        <a href="index.html?tab=create&sub=dasp" class="submenu-item" data-sub="dasp">5. DASP</a>
+                        <a href="index.html?tab=create&sub=daos" class="submenu-item" data-sub="daos">6. DAOS</a>
+                        <a href="index.html?tab=create&sub=da_care" class="submenu-item" data-sub="da_care">7. DA Care</a>
+                        <a href="index.html?tab=create&sub=jumbo" class="submenu-item" data-sub="jumbo">8. Jumbo</a>
+                        <a href="index.html?tab=create&sub=wider" class="submenu-item" data-sub="wider">9. Wider</a>
+                        <a href="index.html?tab=create&sub=plup" class="submenu-item" data-sub="plup">10. Plup</a>
+                    </div>
+                </div>
                 <a href="master_data.html" class="nav-item active" id="navBulkUpdates">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
                     </svg>
                     <span>Bulk Updates</span>
+                </a>
+                <a href="database.html" class="nav-item" id="navDatabase">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                        <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+                        <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+                    </svg>
+                    <span>Sub-Group DB</span>
                 </a>
                 <a href="admin_users.html" class="nav-item" id="navPermissions">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -233,6 +258,28 @@
                                         📤 Upload Size.csv
                                     </button>
                                     <span id="sizeUploadStatus" class="upload-status" style="font-size: 0.85rem; font-weight: 600; text-align: center;"></span>
+                                </form>
+                            </div>
+                        </section>
+
+                        <!-- Update Sub-group Patterns -->
+                        <section class="card upload-card" style="padding: 1.5rem;">
+                            <div class="queue-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.75rem;">
+                                <h3 style="margin: 0; font-weight: 800; font-size: 1.1rem; color: #0f172a;">🧬 Sub-Group Patterns (SubGroup_Database.csv)</h3>
+                                <a href="SubGroup_Database.csv" download class="template-link" style="color: #1e3a8a; font-weight: 700; text-decoration: none; font-size: 0.85rem; display: flex; align-items: center; gap: 4px;">
+                                    📥 Template
+                                </a>
+                            </div>
+                            <div class="upload-card-content">
+                                <p class="upload-desc" style="color: #64748b; font-size: 0.85rem; margin-bottom: 1.25rem; line-height: 1.5;">
+                                    ฐานข้อมูลโครงสร้างรหัสสินค้าย่อย (Sub-Group Patterns) รวมถึงข้อมูลชื่อกลุ่มสินค้า, รหัสตัวเลข (Digit), ประเภทสินค้า และสถานะการใช้งาน
+                                </p>
+                                <form id="uploadSubgroupForm" class="upload-form" style="display: flex; flex-direction: column; gap: 1rem;">
+                                    <input type="file" id="subgroupFileInput" class="upload-input" accept=".csv" required style="padding: 0.5rem; border: 1.5px dashed #cbd5e1; border-radius: 8px; font-size: 0.85rem; cursor: pointer;">
+                                    <button type="submit" id="btnUploadSubgroup" class="btn btn-primary" style="background: #8b5cf6 !important; color: white; padding: 0.6rem; border-radius: 8px; font-weight: 700;">
+                                        📤 Upload SubGroup_Database.csv
+                                    </button>
+                                    <span id="subgroupUploadStatus" class="upload-status" style="font-size: 0.85rem; font-weight: 600; text-align: center;"></span>
                                 </form>
                             </div>
                         </section>
@@ -478,6 +525,18 @@
                     if (nameParts.length > 1 && nameParts[1]) initials += nameParts[1][0];
                     userInitials.textContent = (initials || user.email || 'US').substring(0, 2).toUpperCase();
                 }
+            }
+
+            // Sidebar Submenu Toggle
+            const group = document.getElementById('navItemRequestsGroup');
+            const navItemRequestsLink = document.getElementById('navItemRequests');
+            if (navItemRequestsLink && group) {
+                navItemRequestsLink.addEventListener('click', (e) => {
+                    if (e.target.closest('.submenu-arrow')) {
+                        e.preventDefault();
+                        group.classList.toggle('expanded');
+                    }
+                });
             }
 
             // Support modal logic

@@ -520,6 +520,49 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // Submenu item click event listener for dynamic filtering on dashboard
+    const submenuLinks = document.querySelectorAll('.submenu-item');
+    submenuLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            const isIndexPage = window.location.pathname.endsWith('index.html') || window.location.pathname.endsWith('/') || !window.location.pathname.includes('.html');
+            if (!isIndexPage) {
+                // Let default navigation happen
+                return;
+            }
+            
+            e.preventDefault();
+            const subVal = link.dataset.sub;
+            
+            // Highlight active submenu link
+            submenuLinks.forEach(l => l.classList.remove('active'));
+            link.classList.add('active');
+            
+            // Expand parent group
+            const group = document.getElementById('navItemRequestsGroup');
+            if (group) group.classList.add('expanded');
+            
+            // Show request form
+            if (requestFormContainer && myRequestsSection) {
+                requestFormContainer.classList.remove('hidden');
+                myRequestsSection.classList.add('hidden');
+                if (resultBanner) resultBanner.style.display = 'flex';
+                if (headerSearch) headerSearch.style.display = 'none';
+                if (navItemRequests) navItemRequests.classList.add('active');
+                if (navDashboard) navDashboard.classList.remove('active');
+                goToWizardStep(1);
+            }
+            
+            // Filter sub-groups list
+            populateSubGroups(subVal);
+            
+            // Update URL without page reload
+            if (window.history.pushState) {
+                const newurl = window.location.protocol + "//" + window.location.host + window.location.pathname + `?tab=create&sub=${subVal}`;
+                window.history.pushState({ path: newurl }, '', newurl);
+            }
+        });
+    });
+
     // Set User Initials avatar + Profile Dropdown
     const user = getUser();
     if (user) {
@@ -727,9 +770,34 @@ document.addEventListener('DOMContentLoaded', () => {
         "Marketing": "M"
     };
 
-    function populateSubGroups() {
+    function getSelectedItemTypeFilter() {
+        const checked = document.querySelector('input[name="itemTypeFilter"]:checked');
+        return checked ? checked.value : 'all';
+    }
+
+    function updateItemTypeChips(selectedValue) {
+        const chipAll = document.getElementById('chipAll');
+        const chipAssembly = document.getElementById('chipAssembly');
+        const chipInventory = document.getElementById('chipInventory');
+        if (!chipAll) return;
+
+        chipAll.classList.remove('chip-active-all', 'chip-active-assembly', 'chip-active-inventory');
+        chipAssembly.classList.remove('chip-active-all', 'chip-active-assembly', 'chip-active-inventory');
+        chipInventory.classList.remove('chip-active-all', 'chip-active-assembly', 'chip-active-inventory');
+
+        if (selectedValue === 'Assembly') chipAssembly.classList.add('chip-active-assembly');
+        else if (selectedValue === 'Inventory') chipInventory.classList.add('chip-active-inventory');
+        else chipAll.classList.add('chip-active-all');
+    }
+
+    function populateSubGroups(subParam = null, itemTypeFilter = null) {
         if (!patternData || patternData.length === 0) return;
         
+        // If not passed explicitly, read from the UI chip selection
+        if (itemTypeFilter === null) {
+            itemTypeFilter = getSelectedItemTypeFilter();
+        }
+
         const subGroupSelect = document.getElementById('subGroup');
         const currentVal = subGroupSelect.value;
         
@@ -737,34 +805,120 @@ document.addEventListener('DOMContentLoaded', () => {
         subGroupSelect.innerHTML = '<option value="">Select Sub-Group</option>';
         
         // Get unique, active sub-groups
-        const activePatterns = patternData.filter(r => r['Inactive'] !== 'Yes' && r['Item Sub-Group']);
+        let activePatterns = patternData.filter(r => r['Inactive'] !== 'Yes' && r['Item Sub-Group']);
+        
+        // --- Filter by Item Type (Assembly / Inventory / all) ---
+        if (itemTypeFilter && itemTypeFilter !== 'all') {
+            activePatterns = activePatterns.filter(r =>
+                (r['Item Type'] || '').trim() === itemTypeFilter
+            );
+        }
+
+        // Map subParam filter to terms
+        let terms = [];
+        if (subParam) {
+            terms = {
+                'cutsize': ['cutsize'],
+                'folio': ['folio'],
+                'box_cover': ['box', 'cover'],
+                'wrapper': ['wrapper'],
+                'dasp': ['dasp'],
+                'daos': ['daos', 'ds'],
+                'da_care': ['care', 'ca'],
+                'jumbo': ['jumbo'],
+                'wider': ['wider', 'wide'],
+                'plup': ['pulp', 'plup']
+            }[subParam] || [];
+        }
+
+        // Filter patterns by search terms
+        const filteredPatterns = activePatterns.filter(r => {
+            if (terms.length === 0) return true;
+            const name = r['Item Sub-Group'].toLowerCase();
+            return terms.some(term => name.includes(term));
+        });
         
         // Sort by name
-        const sortedPatterns = [...activePatterns].sort((a, b) => 
+        const sortedPatterns = [...filteredPatterns].sort((a, b) => 
             a['Item Sub-Group'].localeCompare(b['Item Sub-Group'])
         );
 
         sortedPatterns.forEach(r => {
             const name = r['Item Sub-Group'].trim();
             const option = document.createElement('option');
-            option.value = name; // Use name as value to ensure uniqueness
+            option.value = name;
             option.textContent = name;
             subGroupSelect.appendChild(option);
         });
 
-        // Restore value if possible
-        if (currentVal) subGroupSelect.value = currentVal;
+        // Restore value if possible and still in options
+        const optionExists = Array.from(subGroupSelect.options).some(opt => opt.value === currentVal);
+        if (currentVal && optionExists) {
+            subGroupSelect.value = currentVal;
+        }
         updateSearchableSelect(subGroupSelect);
+
+        // Update chip count badges
+        updateChipCounts(subParam);
+    }
+
+    function updateChipCounts(subParam = null) {
+        if (!patternData || patternData.length === 0) return;
+        const activeAll = patternData.filter(r => r['Inactive'] !== 'Yes' && r['Item Sub-Group']);
+
+        function countFor(typeFilter) {
+            let pool = activeAll;
+            if (typeFilter !== 'all') pool = pool.filter(r => (r['Item Type'] || '').trim() === typeFilter);
+            if (subParam) {
+                const terms = {
+                    'cutsize': ['cutsize'], 'folio': ['folio'],
+                    'box_cover': ['box', 'cover'], 'wrapper': ['wrapper'],
+                    'dasp': ['dasp'], 'daos': ['daos', 'ds'],
+                    'da_care': ['care', 'ca'], 'jumbo': ['jumbo'],
+                    'wider': ['wider', 'wide'], 'plup': ['pulp', 'plup']
+                }[subParam] || [];
+                if (terms.length) pool = pool.filter(r => terms.some(t => r['Item Sub-Group'].toLowerCase().includes(t)));
+            }
+            // dedupe by name
+            return new Set(pool.map(r => r['Item Sub-Group'].trim())).size;
+        }
+
+        const chipAll = document.getElementById('chipAll');
+        const chipAssembly = document.getElementById('chipAssembly');
+        const chipInventory = document.getElementById('chipInventory');
+        if (!chipAll) return;
+
+        function setBadge(chip, emoji, label, count) {
+            chip.innerHTML = `<input type="radio" name="itemTypeFilter" value="${chip === chipAll ? 'all' : (chip === chipAssembly ? 'Assembly' : 'Inventory')}" style="display:none;"><span>${emoji} ${label} <span class="subgroup-count-badge">${count}</span></span>`;
+        }
+        const selectedVal = getSelectedItemTypeFilter();
+        setBadge(chipAll, '🔍', 'All', countFor('all'));
+        setBadge(chipAssembly, '🔧', 'Assembly', countFor('Assembly'));
+        setBadge(chipInventory, '📦', 'Inventory', countFor('Inventory'));
+
+        // Re-check the radio that was selected
+        const radioToCheck = document.querySelector(`input[name="itemTypeFilter"][value="${selectedVal}"]`);
+        if (radioToCheck) radioToCheck.checked = true;
     }
 
     function populateCountries() {
         if (!listData || listData.length === 0) return;
         
         const countrySelect = document.getElementById('calcShipCountry');
-        if (!countrySelect) return;
+        const stickerSelect = document.getElementById('calcSticker');
+        if (!countrySelect || !stickerSelect) return;
         
-        const currentVal = countrySelect.value;
-        countrySelect.innerHTML = '<option value="">Select Country</option>';
+        // Save current selected values (if any are checked)
+        const checkedCountryValues = Array.from(countrySelect.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value);
+        const checkedStickerValue = stickerSelect.tagName === 'SELECT' ? stickerSelect.value : ((stickerSelect.querySelector('input[type="radio"]:checked') || stickerSelect.querySelector('input[type="checkbox"]:checked'))?.value || null);
+        
+        countrySelect.innerHTML = '';
+        // Reset sticker select (keep -- None -- option)
+        if (stickerSelect.tagName === 'SELECT') {
+            stickerSelect.innerHTML = '<option value="">-- None --</option>';
+        } else {
+            stickerSelect.innerHTML = '';
+        }
         
         // Extract unique countries and their prefixes from listData
         const countriesMap = new Map();
@@ -779,16 +933,48 @@ document.addEventListener('DOMContentLoaded', () => {
         // Sort names alphabetically
         const sortedCountries = Array.from(countriesMap.keys()).sort();
 
-        sortedCountries.forEach(country => {
-            const option = document.createElement('option');
-            option.value = countriesMap.get(country);
-            option.textContent = country;
-            countrySelect.appendChild(option);
-        });
+        sortedCountries.forEach((country, index) => {
+            const val = countriesMap.get(country);
+            
+            // Populate Ship to Country checkbox
+            const wrapperCountry = document.createElement('label');
+            wrapperCountry.className = 'checkbox-item';
+            
+            const checkboxCountry = document.createElement('input');
+            checkboxCountry.type = 'checkbox';
+            checkboxCountry.name = 'country_choice';
+            checkboxCountry.value = val;
+            checkboxCountry.dataset.countryName = country;
+            checkboxCountry.id = `country_${index}`;
+            
+            if (checkedCountryValues.includes(val)) {
+                checkboxCountry.checked = true;
+            }
+            checkboxCountry.addEventListener('change', updateCalculations);
+            
+            const spanCountry = document.createElement('span');
+            spanCountry.textContent = country;
+            
+            wrapperCountry.appendChild(checkboxCountry);
+            wrapperCountry.appendChild(spanCountry);
+            countrySelect.appendChild(wrapperCountry);
 
-        // Restore value if possible
-        if (currentVal) countrySelect.value = currentVal;
-        updateSearchableSelect(countrySelect);
+            // Populate Sticker option (select dropdown)
+            if (stickerSelect.tagName === 'SELECT') {
+                const optSticker = document.createElement('option');
+                optSticker.value = val;
+                optSticker.dataset.countryName = country;
+                optSticker.textContent = country;
+                if (checkedStickerValue === val) {
+                    optSticker.selected = true;
+                }
+                stickerSelect.appendChild(optSticker);
+                // Attach change listener once (not per-option)
+                if (index === 0) {
+                    stickerSelect.addEventListener('change', updateCalculations);
+                }
+            }
+        });
     }
 
     async function loadCSVData() {
@@ -798,7 +984,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 fetch('Size.csv?t=' + timestamp).then(r => r.text()),
                 fetch('List.csv?t=' + timestamp).then(r => r.text()),
                 fetch('GL.csv?t=' + timestamp).then(r => r.text()),
-                fetch(encodeURI('Item Code Pattern.csv') + '?t=' + timestamp).then(r => r.text()),
+                fetch(encodeURI('SubGroup_Database.csv') + '?t=' + timestamp).then(r => r.text()),
                 fetch('ItemMaster.csv?t=' + timestamp).then(r => r.text()).catch(() => '') // Optional if not exists yet
             ]);
             
@@ -808,7 +994,9 @@ document.addEventListener('DOMContentLoaded', () => {
             patternData = parseCSV(patternRes);
             itemMasterData = parseCSV(itemMasterRes);
             
-            populateSubGroups();
+            const urlParams = new URLSearchParams(window.location.search);
+            const subParam = urlParams.get('sub');
+            populateSubGroups(subParam);
             populateCountries();
 
             // Fetch real-time data from Supabase if available
@@ -875,13 +1063,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
     loadCSVData();
 
+    // --- Item Type Filter Chip event listeners ---
+    document.addEventListener('change', (e) => {
+        if (e.target && e.target.name === 'itemTypeFilter') {
+            const selectedType = e.target.value;
+            updateItemTypeChips(selectedType);
+            const urlParams = new URLSearchParams(window.location.search);
+            const subParam = urlParams.get('sub');
+            populateSubGroups(subParam, selectedType);
+        }
+    });
+
+    // Set initial chip state (All is default/checked)
+    updateItemTypeChips('all');
+
     // Helper: safely get value from element by ID
     function getVal(id) {
         const el = document.getElementById(id);
         if (!el) return '';
         
-        // Handle checkbox group for location
-        if (id === 'location' && el.classList.contains('checkbox-group-container')) {
+        // Handle checkbox group for location or ship country
+        if ((id === 'location' || id === 'calcShipCountry') && el.classList.contains('checkbox-group-container')) {
             const checked = el.querySelectorAll('input[type="checkbox"]:checked');
             return Array.from(checked).map(c => c.value).join(', ');
         }
@@ -912,6 +1114,9 @@ document.addEventListener('DOMContentLoaded', () => {
             gram: getVal('gram'),
             size: getVal('size'),
             sheet: getVal('sheet'),
+            width: getVal('width'),
+            diameter: getVal('diameter'),
+            core: getVal('core'),
             layer: getVal('layer'),
             wrapType: getVal('wrapType'),
             palletType: getVal('palletType'),
@@ -947,9 +1152,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const specialStickerContainer = document.getElementById('specialStickerContainer');
         const isSpecialStickerCheckbox = document.getElementById('isSpecialSticker');
         if (specialStickerContainer && isSpecialStickerCheckbox) {
-            const isCountrySelected = vals.calcShipCountry && vals.calcShipCountry !== 'None' && vals.calcShipCountry !== '';
-            specialStickerContainer.style.display = isCountrySelected ? 'flex' : 'none';
-            if (!isCountrySelected) {
+            const stickerEl = document.getElementById('calcSticker');
+            const isStickerSelected = stickerEl && stickerEl.value && stickerEl.value !== '';
+            specialStickerContainer.style.display = isStickerSelected ? 'flex' : 'none';
+            if (!isStickerSelected) {
                 isSpecialStickerCheckbox.checked = false;
                 vals.isSpecialSticker = false;
             }
@@ -1029,13 +1235,30 @@ document.addEventListener('DOMContentLoaded', () => {
         if (vals.palletSize === 'DIY') itemNameParts.push('T');
         if (vals.palletSize === 'EU/EURO') itemNameParts.push('E');
         if (vals.isSpecialSticker && listData) {
-            const countrySelect = document.getElementById('calcShipCountry');
-            const countryName = countrySelect && countrySelect.selectedIndex >= 0 ? countrySelect.options[countrySelect.selectedIndex].text : '';
-            if (countryName && !countryName.startsWith('Select ')) {
-                const countryRow = listData.find(r => (r['Country'] || '').trim().toLowerCase() === countryName.trim().toLowerCase());
-                if (countryRow && countryRow['Country Prefix NS']) {
-                    itemNameParts.push(countryRow['Country Prefix NS'].trim());
+            const stickerEl = document.getElementById('calcSticker');
+            if (stickerEl && stickerEl.tagName === 'SELECT' && stickerEl.value) {
+                const selectedOpt = stickerEl.options[stickerEl.selectedIndex];
+                const countryName = selectedOpt?.dataset?.countryName || '';
+                if (countryName) {
+                    const countryRow = listData.find(r => (r['Country'] || '').trim().toLowerCase() === countryName.trim().toLowerCase());
+                    if (countryRow && countryRow['Country Prefix NS']) {
+                        itemNameParts.push(countryRow['Country Prefix NS'].trim());
+                    }
                 }
+            } else if (stickerEl && stickerEl.classList && stickerEl.classList.contains('checkbox-group-container')) {
+                // fallback for old checkbox style
+                const checkedBoxes = stickerEl.querySelectorAll('input[type="checkbox"]:checked, input[type="radio"]:checked');
+                const prefixes = [];
+                checkedBoxes.forEach(cb => {
+                    const countryName = cb.dataset.countryName;
+                    if (countryName) {
+                        const countryRow = listData.find(r => (r['Country'] || '').trim().toLowerCase() === countryName.trim().toLowerCase());
+                        if (countryRow && countryRow['Country Prefix NS']) {
+                            prefixes.push(countryRow['Country Prefix NS'].trim());
+                        }
+                    }
+                });
+                if (prefixes.length > 0) itemNameParts.push(prefixes.join(', '));
             }
         }
 

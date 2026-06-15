@@ -712,6 +712,69 @@ input[name="sapCode2"] {
 }
 
 
+/* ===== ITEM TYPE FILTER CHIPS ===== */
+.item-type-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1.5px solid #e2e8f0;
+    background: #f8fafc;
+    color: #475569;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    user-select: none;
+    white-space: nowrap;
+}
+
+.item-type-chip:hover {
+    border-color: #cbd5e1;
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.item-type-chip.chip-active-all {
+    background: #0f172a;
+    border-color: #0f172a;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.18);
+    transform: scale(1.04);
+}
+
+.item-type-chip.chip-active-assembly {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    border-color: #1e3a8a;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(30,58,138,0.25);
+    transform: scale(1.04);
+}
+
+.item-type-chip.chip-active-inventory {
+    background: linear-gradient(135deg, #059669, #10b981);
+    border-color: #059669;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(5,150,105,0.25);
+    transform: scale(1.04);
+}
+
+/* ===== SUBGROUP COUNT BADGE ===== */
+.subgroup-count-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    background: rgba(255,255,255,0.3);
+    color: inherit;
+    margin-left: 2px;
+}
 
 /* ==========================================================================
    DA-Item Master Modernized Custom Theme & Sidebar Layout System
@@ -815,6 +878,62 @@ body {
 .nav-item.active {
     background-color: #eff6ff;
     color: #1e3a8a;
+}
+
+/* Sidebar Submenu Styles */
+.sidebar-submenu {
+    display: none;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-left: 2.25rem;
+    margin-top: 0.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.nav-item-group.expanded .sidebar-submenu {
+    display: flex;
+}
+
+.nav-item-group.expanded .submenu-arrow {
+    transform: rotate(180deg);
+}
+
+.submenu-item {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    color: #64748b;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    transition: all 0.2s ease;
+}
+
+.submenu-item:hover {
+    background-color: #f1f5f9;
+    color: #1e3a8a;
+}
+
+.submenu-item.active {
+    background-color: #eff6ff;
+    color: #1e3a8a;
+    font-weight: 700;
+}
+
+.app-layout.sidebar-collapsed .sidebar-submenu {
+    padding-left: 0.5rem;
+}
+
+.app-layout.sidebar-collapsed .submenu-item {
+    font-size: 0.75rem;
+    padding: 0.4rem 0.5rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.app-layout.sidebar-collapsed .submenu-arrow {
+    display: none;
 }
 
 .sidebar-footer {
