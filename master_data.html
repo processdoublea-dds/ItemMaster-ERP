@@ -261,6 +261,28 @@
                                 </form>
                             </div>
                         </section>
+
+                        <!-- Update Sub-group Patterns -->
+                        <section class="card upload-card" style="padding: 1.5rem;">
+                            <div class="queue-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.75rem;">
+                                <h3 style="margin: 0; font-weight: 800; font-size: 1.1rem; color: #0f172a;">🧬 Sub-Group Patterns (SubGroup_Database.csv)</h3>
+                                <a href="SubGroup_Database.csv" download class="template-link" style="color: #1e3a8a; font-weight: 700; text-decoration: none; font-size: 0.85rem; display: flex; align-items: center; gap: 4px;">
+                                    📥 Template
+                                </a>
+                            </div>
+                            <div class="upload-card-content">
+                                <p class="upload-desc" style="color: #64748b; font-size: 0.85rem; margin-bottom: 1.25rem; line-height: 1.5;">
+                                    ฐานข้อมูลโครงสร้างรหัสสินค้าย่อย (Sub-Group Patterns) รวมถึงข้อมูลชื่อกลุ่มสินค้า, รหัสตัวเลข (Digit), ประเภทสินค้า และสถานะการใช้งาน
+                                </p>
+                                <form id="uploadSubgroupForm" class="upload-form" style="display: flex; flex-direction: column; gap: 1rem;">
+                                    <input type="file" id="subgroupFileInput" class="upload-input" accept=".csv" required style="padding: 0.5rem; border: 1.5px dashed #cbd5e1; border-radius: 8px; font-size: 0.85rem; cursor: pointer;">
+                                    <button type="submit" id="btnUploadSubgroup" class="btn btn-primary" style="background: #8b5cf6 !important; color: white; padding: 0.6rem; border-radius: 8px; font-weight: 700;">
+                                        📤 Upload SubGroup_Database.csv
+                                    </button>
+                                    <span id="subgroupUploadStatus" class="upload-status" style="font-size: 0.85rem; font-weight: 600; text-align: center;"></span>
+                                </form>
+                            </div>
+                        </section>
                     </div>
 
                 </div>

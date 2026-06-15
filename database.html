@@ -544,6 +544,7 @@
                                 <tr>
                                     <th data-col="Internal ID">Internal ID <span class="sort-icon"></span></th>
                                     <th data-col="Item Sub-Group" class="sort-asc">Item Sub-Group <span class="sort-icon"></span></th>
+                                    <th data-col="Plant">Plant <span class="sort-icon"></span></th>
                                     <th data-col="Item Group">Item Group <span class="sort-icon"></span></th>
                                     <th data-col="Digit">Digit <span class="sort-icon"></span></th>
                                     <th data-col="Item Type">Item Type <span class="sort-icon"></span></th>
@@ -620,7 +621,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     try {
         const ts = Date.now();
-        const res = await fetch(encodeURI('Item Code Pattern.csv') + '?t=' + ts);
+        const res = await fetch(encodeURI('SubGroup_Database.csv') + '?t=' + ts);
         const text = await res.text();
         allData = parseCSV(text);
 
@@ -652,7 +653,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (groupFilter && !(row['Item Group'] || '').includes(groupFilter)) return false;
             // Search
             if (search) {
-                const haystack = [row['Item Sub-Group'], row['Digit'], row['Item Group'], row['Item Type']].join(' ').toLowerCase();
+                const haystack = [row['Item Sub-Group'], row['Plant'], row['Digit'], row['Item Group'], row['Item Type']].join(' ').toLowerCase();
                 if (!haystack.includes(search)) return false;
             }
             return true;
@@ -718,6 +719,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             tr.innerHTML = `
                 <td>${row['Internal ID'] || '—'}</td>
                 <td><strong style="font-size:0.88rem;">${escapeHtml(row['Item Sub-Group'] || '—')}</strong></td>
+                <td><span style="font-size:0.82rem; color:#64748b;">${escapeHtml(row['Plant'] || '—')}</span></td>
                 <td><span class="item-group-tag">${escapeHtml(row['Item Group'] || '—')}</span></td>
                 <td><span class="digit-code">${escapeHtml(row['Digit'] || '—')}</span></td>
                 <td>${typeBadge}</td>
@@ -795,7 +797,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const rows = getFiltered();
         if (!rows.length) { alert('ไม่มีข้อมูลสำหรับ Export'); return; }
 
-        const headers = ['Internal ID', 'Item Sub-Group', 'Item Group', 'Digit', 'Item Type', 'Domistic&Export', 'Inactive'];
+        const headers = ['Internal ID', 'Item Sub-Group', 'Plant', 'Item Group', 'Digit', 'Item Type', 'Domistic&Export', 'Inactive'];
         const csvRows = [headers.join(',')];
         rows.forEach(r => {
             csvRows.push(headers.map(h => `"${(r[h] || '').replace(/"/g, '""')}"`).join(','));

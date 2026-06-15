@@ -56,4 +56,5 @@ document.addEventListener('DOMContentLoaded', () => {
     handleUpload('uploadItemMasterForm', 'itemMasterFileInput', 'upload-item-master', 'btnUploadItemMaster', 'itemMasterUploadStatus', 'ItemMaster.csv');
     handleUpload('uploadGLForm', 'glFileInput', 'upload-gl-data', 'btnUploadGL', 'glUploadStatus', 'GL.csv');
     handleUpload('uploadSizeForm', 'sizeFileInput', 'upload-size-data', 'btnUploadSize', 'sizeUploadStatus', 'Size.csv');
+    handleUpload('uploadSubgroupForm', 'subgroupFileInput', 'upload-subgroup-data', 'btnUploadSubgroup', 'subgroupUploadStatus', 'SubGroup_Database.csv');
 });

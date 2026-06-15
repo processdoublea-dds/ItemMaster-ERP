@@ -1,5 +1,5 @@
 const fs = require('fs');
-const csvPath = 'Item Code Pattern.csv';
+const csvPath = 'SubGroup_Database.csv';
 const content = fs.readFileSync(csvPath, 'utf8');
 const lines = content.split('\n');
 

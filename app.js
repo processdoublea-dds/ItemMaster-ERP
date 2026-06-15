@@ -984,7 +984,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 fetch('Size.csv?t=' + timestamp).then(r => r.text()),
                 fetch('List.csv?t=' + timestamp).then(r => r.text()),
                 fetch('GL.csv?t=' + timestamp).then(r => r.text()),
-                fetch(encodeURI('Item Code Pattern.csv') + '?t=' + timestamp).then(r => r.text()),
+                fetch(encodeURI('SubGroup_Database.csv') + '?t=' + timestamp).then(r => r.text()),
                 fetch('ItemMaster.csv?t=' + timestamp).then(r => r.text()).catch(() => '') // Optional if not exists yet
             ]);
             
